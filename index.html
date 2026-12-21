@@ -14,7 +14,7 @@
 </head>
 <body>
   <h1>Civic Pulse</h1>
-  <p>Live public climate, air quality (Open-Meteo) &amp; open-government (US Federal Register) data via Cloudflare Worker.</p>
+  <p>Live public climate, air quality (Open-Meteo), earthquake hazards (USGS) &amp; open-government (US Federal Register) data via Cloudflare Worker.</p>
   <div class="card">
     <h2>Climate (Washington, DC)</h2>
     <button onclick="loadClimate()">Refresh Climate</button>
@@ -24,6 +24,11 @@
     <h2>Air Quality (Washington, DC)</h2>
     <button onclick="loadAir()">Refresh Air Quality</button>
     <pre id="air">Loading...</pre>
+  </div>
+  <div class="card">
+    <h2>Earthquake Hazards (USGS M4.5+ / Day)</h2>
+    <button onclick="loadHazards()">Refresh Hazards</button>
+    <pre id="hazards">Loading...</pre>
   </div>
   <div class="card">
     <h2>US Federal Register (query: climate)</h2>
@@ -40,12 +45,17 @@
       const r = await fetch(`${API}/air?lat=38.9072&lon=-77.0369`);
       document.getElementById("air").textContent = JSON.stringify(await r.json(), null, 2);
     }
+    async function loadHazards() {
+      const r = await fetch(`${API}/hazards`);
+      document.getElementById("hazards").textContent = JSON.stringify(await r.json(), null, 2);
+    }
     async function loadGov() {
       const r = await fetch(`${API}/gov?q=climate`);
       document.getElementById("gov").textContent = JSON.stringify(await r.json(), null, 2);
     }
     loadClimate();
     loadAir();
+    loadHazards();
     loadGov();
   </script>
 </body>
