@@ -16,6 +16,8 @@ def build_path(args) -> str:
         return f"/climate?lat={urllib.parse.quote(args.lat)}&lon={urllib.parse.quote(args.lon)}"
     if args.cmd == "air":
         return f"/air?lat={urllib.parse.quote(args.lat)}&lon={urllib.parse.quote(args.lon)}"
+    if args.cmd == "hazards":
+        return "/hazards"
     return f"/gov?q={urllib.parse.quote(args.query)}"
 
 def main():
@@ -29,6 +31,8 @@ def main():
     a = sub.add_parser("air", help="Fetch live air quality data")
     a.add_argument("--lat", default="38.9072")
     a.add_argument("--lon", default="-77.0369")
+
+    sub.add_parser("hazards", help="Fetch live USGS earthquake hazards")
 
     g = sub.add_parser("gov", help="Fetch US Federal Register documents")
     g.add_argument("--query", default="climate")
