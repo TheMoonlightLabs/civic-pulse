@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Pulse — Live Public Data</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { margin-bottom: 0.25rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    button { padding: 0.4rem 0.8rem; cursor: pointer; }
+    pre { background: #f6f8fa; padding: 0.75rem; overflow-x: auto; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Civic Pulse</h1>
+  <p>Live public climate (Open-Meteo) &amp; open-government (US Federal Register) data via Cloudflare Worker.</p>
+  <div class="card">
+    <h2>Climate (Washington, DC)</h2>
+    <button onclick="loadClimate()">Refresh Climate</button>
+    <pre id="climate">Loading...</pre>
+  </div>
+  <div class="card">
+    <h2>US Federal Register (query: climate)</h2>
+    <button onclick="loadGov()">Refresh Gov</button>
+    <pre id="gov">Loading...</pre>
+  </div>
+  <script>
+    const API = "https://an-lin-civic-pulse.moonlightlabs.workers.dev";
+    async function loadClimate() {
+      const r = await fetch(`${API}/climate?lat=38.9072&lon=-77.0369`);
+      document.getElementById("climate").textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function loadGov() {
+      const r = await fetch(`${API}/gov?q=climate`);
+      document.getElementById("gov").textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    loadClimate();
+    loadGov();
+  </script>
+</body>
+</html>
